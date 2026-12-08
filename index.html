@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f46">
+  <meta name="description" content="以客語拼音探索詞彙，收藏歌曲靈感，生成 Suno 與 Udio 創作提示。">
+  <title>山歌有字｜客語拼音 × 創作靈感</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="山歌有字首頁"><span class="brand-mark">山</span><span>山歌有字<small>HAKKA SONG LAB</small></span></a>
+    <nav class="main-nav" aria-label="主要導覽"><a href="#dictionary">拼音對照庫</a><a href="#studio">歌曲靈感</a><a href="#notebook">靈感筆記 <span id="nav-note-count">0</span></a></nav>
+    <a class="header-cta" href="#studio">開始寫一首歌 <span>↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text"><p class="eyebrow"><span class="eyebrow-dot"></span> HAKKA WORDS, NEW SONGS <span class="eyebrow-line"></span></p>
+        <h1>讓山裡的話，<br><em>唱進今天。</em></h1>
+        <p class="hero-desc">從一句客語、一段記憶開始。查拼音、找韻腳，<br class="desktop-break">把生活的聲音寫成你的下一首歌。</p>
+        <a class="hero-link" href="#dictionary">探索客語詞彙 <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="客庄山巒與桐花插畫"><div class="sun-disc"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="flower flower-one">✿</div><div class="flower flower-two">✿</div><div class="flower flower-three">✿</div><div class="art-label">山歌<br>有字</div><div class="art-caption">TAIWAN · HAKKA CULTURE</div><div class="art-index">NO. 01 / WORDS</div></div>
+      <div class="hero-bottom"><span>從日常採集，為每一種聲音留一頁。</span><span>SCROLL TO EXPLORE　⌄</span></div>
+    </section>
+    <section id="dictionary" class="section dictionary-section">
+      <div class="section-heading"><div><p class="eyebrow section-kicker">01 — WORDS & SOUNDS</p><h2>客語拼音<span class="heading-slash">／</span><br class="mobile-break">詞彙採集</h2></div><p class="section-intro">從日常問候到山城風景，<br>找一句適合放進歌裡的話。</p></div>
+      <div class="dictionary-tools"><label class="search-box"><span>⌕</span><input id="word-search" type="search" placeholder="搜尋客語、華語或拼音…" autocomplete="off"><kbd>⌘ K</kbd></label><label class="dialect-control"><span>腔調</span><select id="dialect-select" aria-label="選擇客語腔調"><option value="sixian">四縣腔</option><option value="hailu">海陸腔</option><option value="dabu">大埔腔</option></select><span class="select-chevron">⌄</span></label></div>
+      <div id="category-list" class="category-list" aria-label="詞彙分類"></div>
+      <p class="results-line"><span id="word-count">0</span> 個詞彙 <span class="results-divider">/</span> HAKKA WORDS COLLECTION</p>
+      <div id="word-grid" class="word-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden>找不到符合的詞彙，換個關鍵字試試吧。</div>
+      <p class="data-note">拼音以臺灣客語拼音方案概念整理；詞彙讀音可能因地區及個人使用略有差異。跨語言欄位供創作聽感參考。</p>
+    </section>
+    <section id="studio" class="section studio-section">
+      <div class="section-heading"><div><p class="eyebrow section-kicker">02 — SONGWRITING STUDIO</p><h2>今天，想唱<br><em>什麼故事？</em></h2></div><p class="section-intro">選一個畫面、一種聲音，<br>讓靈感順著客語慢慢長出來。</p></div>
+      <div class="studio-layout"><form id="inspiration-form" class="choice-panel">
+        <div class="field-group"><label for="theme-select"><span class="field-num">01</span>歌曲主題</label><select id="theme-select"></select></div>
+        <div class="field-group"><label for="genre-select"><span class="field-num">02</span>音樂曲風</label><select id="genre-select"></select></div>
+        <div class="field-group"><label for="mood-select"><span class="field-num">03</span>情緒氛圍</label><select id="mood-select"></select></div>
+        <div class="field-group"><label for="voice-select"><span class="field-num">04</span>期望人聲</label><select id="voice-select"></select></div>
+        <div class="studio-buttons"><button class="button button-primary" type="submit">產生創作靈感 <span>↗</span></button><button class="button button-quiet" id="randomize-button" type="button">✳　靈感骰子</button></div>
+        <p class="local-note">✳　每一次組合，都是一張新的創作起點。</p>
+      </form><div id="inspiration-result" class="result-panel"><div class="result-placeholder"><span class="placeholder-star">✳</span><p>你的下一首歌，<br>可以從這裡開始。</p><small>選擇條件，再按下「產生創作靈感」</small></div></div></div>
+      <article id="prompt-panel" class="prompt-panel" hidden><div class="prompt-copy"><p class="eyebrow">04 — AI MUSIC PROMPT</p><h3>把這個畫面，<br>交給你的音樂夥伴。</h3><p>已依照創作條件整理成 Suno / Udio 可用的英文提示與歌詞結構。</p></div><div class="prompt-output"><div class="prompt-label"><span>STYLE PROMPT + LYRICS TEMPLATE</span><span class="prompt-format">SUNO · UDIO</span></div><pre id="prompt-text"></pre><button id="copy-prompt" class="button button-primary" type="button">複製 Suno / Udio Prompt <span>↗</span></button></div></article>
+    </section>
+    <section id="notebook" class="section notebook-section"><div class="section-heading"><div><p class="eyebrow section-kicker">03 — YOUR NOTEBOOK</p><h2>把靈感，<em>留在這裡。</em></h2></div><div class="notebook-actions"><p class="section-intro">收藏的字詞與創作提案，<br>都會在這本筆記裡等你。</p><button id="export-notes" class="button button-outline" type="button">下載筆記 .txt　↓</button></div></div><div id="notes-list" class="notes-list"></div><div id="notes-empty" class="notes-empty"><span>✳</span><p>這裡還空著。<br>先收藏一句讓你停下來的話吧。</p><a href="#dictionary">從詞彙開始　↗</a></div></section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">山</span><span>山歌有字<small>HAKKA SONG LAB</small></span></a><p>讓客語不只被記得，也繼續被唱。</p><span>MADE WITH <span class="footer-heart">✳</span> IN TAIWAN</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
